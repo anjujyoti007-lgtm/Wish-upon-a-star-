@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wish Upon a Star</title>
+<meta name="description" content="Send free letters, stars and flowers to someone you love.">
+<meta property="og:title" content="Wish Upon a Star">
+<meta property="og:description" content="Someone can send you a little magic ✨">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⭐</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2c55;--rose:#e77ca6;--card:#fffaf3e8}
+*{box-sizing:border-box}
+body{margin:0;font:500 16px/1.6 Quicksand,sans-serif;color:var(--ink);background:linear-gradient(#232452,#8d77b5 340px,#f8d5e2 700px,#e4ecd9) fixed;min-height:100vh}
+nav{position:sticky;top:0;z-index:3;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;background:#fff6f9e6}
+button,.btn,input,select,textarea{font:inherit;color:var(--ink);border-radius:20px;border:1px solid #d9a7c0;padding:8px 14px;background:#fff;max-width:100%}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block}
+.on,.go{background:linear-gradient(135deg,#ffc4da,#d6c2ff);font-weight:700}
+h1,h2{font-family:'Cormorant Garamond',serif;line-height:1.1;text-align:center;margin:12px 0}
+h1{font-size:clamp(2.6rem,10vw,5rem);color:#fff7e8;text-shadow:0 0 24px #ffb6d5}
+main{max-width:680px;margin:auto;padding:16px}
+section{display:none}section.show{display:block}
+.card{background:var(--card);border:6px double #e9b8c9;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #52306033}
+label{display:block;margin-top:10px;font-weight:700}
+input:not([type=color]),textarea,select{width:100%;border-radius:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.pick{font-size:2rem;line-height:1;padding:10px;border-radius:14px}
+.pick svg{display:block;width:64px;height:64px;margin:auto}.pick small{display:block;font-size:.75rem;line-height:1.6}
+.art svg{width:150px;height:150px}
+.art{font-size:6rem;text-align:center;line-height:1.3;filter:drop-shadow(0 0 14px #fff) drop-shadow(0 0 28px var(--glow,#ffd76a));animation:float 3s ease-in-out infinite}
+.letter{white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:8px;font-size:1.35rem}
+img,video,audio,iframe{max-width:100%;width:100%;border:0;border-radius:12px;margin:6px 0}
+iframe{aspect-ratio:16/9}
+.garden{font-size:2.2rem;text-align:center;letter-spacing:6px}
+.sky i{position:fixed;font-style:normal;color:#fff6c9;text-shadow:0 0 8px #fff,0 0 16px #ffd76a;animation:tw 2s infinite;pointer-events:none}
+.shoot{position:fixed;top:12%;left:-20%;width:130px;height:2px;background:linear-gradient(90deg,#0000,#fff);rotate:18deg;animation:shoot 7s linear infinite;pointer-events:none}
+#globe{height:min(90vw,520px);touch-action:none;cursor:grab;position:relative;border-radius:24px;background:radial-gradient(circle,#fff 45%,#fff3f6)}
+#globe::after{content:'';position:absolute;left:28%;right:28%;bottom:0;height:22px;border-radius:50%;background:radial-gradient(closest-side,#3b1c5599,#0000);pointer-events:none}
+.open{animation:bloom 1.8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes tw{50%{opacity:.2;scale:.6}}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes shoot{0%{translate:0 0}25%,100%{translate:150vw 45vw}}
+@keyframes bloom{from{scale:.1;rotate:-90deg;opacity:0}}
+img{object-fit:contain}
+.pick img{width:64px;height:64px;display:block;margin:auto}.art img{width:150px;height:150px}
+button,.btn,select,input{min-height:44px}
+#globe{height:min(90vw,75vh,620px)}
+@media(max-width:600px){nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}nav button{flex:none}main{padding:10px}.card{padding:12px}}
+@media(min-width:1000px){main{max-width:880px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="sky" id="sky"></div><div class="shoot"></div>
+<nav id="nav"></nav>
+<main>
+<section id="home">
+<h1>Wish Upon a Star</h1>
+<div class="card" style="text-align:center"><h2>Send a little magic to someone far away</h2>
+<p>A letter, a star or a flower, wrapped in your own words. Always free.</p>
+<div class="row"><button class="go" data-go="letter">Create a surprise</button><button data-go="globe">Explore the Wish Globe</button></div>
+<div class="art">🌸⭐🌷</div></div>
+<div class="garden">🌷🌼🪻🌹🌸🌻🪷🍀🌺</div>
+</section>
+<section id="make">
+<h2 id="mTitle"></h2>
+<div class="card">
+<div class="row" id="designs"></div>
+<label id="cl">Glow or paper colour<br><input type="color" id="color" value="#ffd1e3"></label>
+<label>Their nickname<input id="to" maxlength="30" placeholder="Moonlight"></label>
+<label>Your nickname<input id="from" maxlength="30" placeholder="Starlight"></label>
+<label>Private message<textarea id="msg" rows="6" maxlength="1500"></textarea></label>
+<div class="row" id="stickers"></div>
+<label>Letter font<select id="font"><option value="Caveat">Handwritten</option><option value="Cormorant Garamond">Vintage</option><option value="Quicksand">Cute and clear</option></select></label>
+<label>Sending from<select id="a"></select></label>
+<label>Sending to<select id="b"></select></label>
+<label>YouTube link<input id="yt" placeholder="Paste a video or song link"></label>
+<a href="https://www.youtube.com/" target="_blank" rel="noopener">Find a song on YouTube</a>
+<label>Photos, video or audio<input type="file" id="files" multiple accept="image/*,video/*,audio/*"></label>
+<div id="thumbs"></div>
+<label>Show media<select id="pos"><option value="below">Below the message</option><option value="above">Above the message</option></select></label>
+<label>Who can see it<select id="priv"><option value="public">Public marker, private message</option><option value="private">No globe marker</option><option value="anon">Anonymous sender</option></select></label>
+<label>Open on or after (your local time)<input type="datetime-local" id="when"></label>
+<div class="row"><button id="preview">Preview</button><button class="go" id="send">Create surprise</button></div>
+<p id="err" role="alert"></p>
+<div id="share"></div>
+</div>
+</section>
+<section id="globe-s"><h2>The Wish Globe</h2><div id="globe"></div>
+<div class="row"><button id="zin">Zoom in</button><button id="zout">Zoom out</button></div>
+<div class="card" id="info">Drag to turn the world. Public gifts made on this device appear here.</div></section>
+<section id="mine"><h2>My gifts</h2><div id="list"></div></section>
+<section id="gift"></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+const SRC=document.documentElement.outerHTML;
+const EMBED=/*G*/null;
+const $=id=>document.getElementById(id);
+const el=(tag,props={},parent)=>{const e=Object.assign(document.createElement(tag),props);parent&&parent.append(e);return e};
+const cities={Shimla:[31.1,77.2],Delhi:[28.6,77.2],Mumbai:[19.1,72.9],Kathmandu:[27.7,85.3],Dubai:[25.2,55.3],London:[51.5,-.1],Paris:[48.9,2.3],Cairo:[30,31.2],Nairobi:[-1.3,36.8],'New York':[40.7,-74],Toronto:[43.7,-79.4],'Los Angeles':[34,-118],'São Paulo':[-23.5,-46.6],Tokyo:[35.7,139.7],Seoul:[37.6,127],Singapore:[1.35,103.8],Sydney:[-33.9,151.2]};
+
+const ART=new Map(),wrap=b=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">${b}</svg>`;
+const grad=(a,b,c)=>`<defs><radialGradient id="g§" gradientUnits="userSpaceOnUse" cx="44" cy="40" r="56"><stop stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>`;
+const ring=(n,d,line,off=0,k=1)=>Array.from({length:n},(_,i)=>`<path d="${d}" fill="url(#g§)" stroke="${line}" stroke-width="1.1" transform="rotate(${off+i*360/n} 50 50) translate(50 50) scale(${k}) translate(-50 -50)"/>`).join('');
+const round='M50 52C24 42 26 10 50 12C74 10 76 42 50 52Z',point='M50 52C34 40 38 20 50 6C62 20 66 40 50 52Z',dot=(r,f)=>`<circle cx="50" cy="50" r="${r}" fill="${f}"/>`;
+const swirl=c=>`<path d="M50 50c5-3 7 5 0 7s-13-8-5-13 20 2 15 12-21 14-28 2" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`;
+[['Rose','#fbd0c8','#f29a98','#d9646e',l=>ring(6,round,l)+ring(5,round,l,30,.72)+ring(4,round,l,10,.48)+swirl(l)],
+['Peony','#fff0ea','#f9c6bf','#e48f8f',l=>ring(10,round,l)+ring(8,round,l,20,.74)+ring(6,round,l,5,.5)+ring(4,round,l,40,.3)],
+['Tulip','#ffe58a','#f8a08c','#e65f88',l=>['M50 88C18 80 18 40 28 18C46 30 56 60 50 88Z','M50 88C82 80 82 40 72 18C54 30 44 60 50 88Z','M50 88C28 62 34 28 50 10C66 28 72 62 50 88Z'].map(d=>`<path d="${d}" fill="url(#g§)" stroke="${l}" stroke-width="1.2"/>`).join('')],
+['Daisy','#fffdf6','#fff6e4','#e9d9b4',l=>ring(14,'M50 48C42 36 43 12 50 8C57 12 58 36 50 48Z',l)+dot(13,'#f2bd3c')+dot(7,'#f8d465')],
+['Lily','#fffafa','#fbdbe2','#e59aad',l=>ring(3,point,l)+ring(3,point,l,60,.9)+[-30,0,30].map(a=>`<path d="M50 50V27" stroke="#c9788c" transform="rotate(${a} 50 50)"/><circle cx="50" cy="27" r="2.4" fill="#d59a3a" transform="rotate(${a} 50 50)"/>`).join('')],
+['Orchid','#fbf7ff','#d9c8f4','#a48bd3',l=>[0,72,-72].map(a=>ring(1,round,l,a)).join('')+[142,-142].map(a=>ring(1,point,l,a,.85)).join('')+'<path d="M50 48q13 9 5 17l-5-5-5 5q-8-8 5-17" fill="#b45fb0"/>'+dot(4,'#f6d36b')],
+['Camellia','#fbe3da','#e98b84','#b94a55',l=>ring(7,round,l)+ring(6,round,l,25,.76)+ring(5,round,l,0,.54)+ring(3,round,l,40,.32)],
+['Lotus','#fff4ee','#f7b9c6','#d9708f',l=>ring(8,point,l)+ring(8,point,l,22.5,.72)+dot(10,'#f7d887')+dot(4,'#e3b052')]
+].forEach(([n,a,b,c,f])=>ART.set(n,wrap(grad(a,b,c)+f(c))));
+const STAR='M50 14L61 37L86 40L68 58L73 83L50 71L27 83L32 58L14 40L39 37Z';
+[['Pink glass','#f4a9cb','#c9b4f2'],['Mint glass','#93dccf','#b9c8f6'],['Butter glass','#f6dc8e','#f5b4b0'],['Lilac glass','#bfa6ee','#f6b6dc'],['Sky glass','#9fd0f4','#c4efe0']].forEach(([n,c,d])=>ART.set(n,wrap(
+`<defs><linearGradient id="e§" gradientUnits="userSpaceOnUse" x1="15" y1="15" x2="85" y2="85"><stop stop-color="${c}"/><stop offset=".5" stop-color="${d}"/><stop offset="1" stop-color="${c}"/></linearGradient><radialGradient id="g§" gradientUnits="userSpaceOnUse" cx="47" cy="48" r="40"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".65" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="${STAR}" fill="url(#e§)" stroke="url(#e§)" stroke-width="16" stroke-linejoin="round"/><path d="${STAR}" fill="url(#g§)" stroke="url(#g§)" stroke-width="9" stroke-linejoin="round"/><path d="M30 45Q43 42 47 25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="52" r="2.5" fill="#fff"/><path d="M68 74Q64 66 56 66" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`)));
+let uid=0;const svg=d=>ART.get(d).replace(/§/g,++uid);
+const custom=new Map(),slug=n=>n.toLowerCase().replace(/ /g,'-');
+const setArt=(e,d)=>{e.dataset.art=d;if(custom.has(d))e.replaceChildren(Object.assign(new Image(),{src:custom.get(d),alt:d}));else if(ART.has(d))e.innerHTML=svg(d);else e.textContent=d};
+function find(name,done,ext=['png','webp','jpg','jpeg']){if(!ext.length||!location.protocol.startsWith('http'))return;const i=new Image(),src=name+'.'+ext[0];i.onload=()=>done(src);i.onerror=()=>find(name,done,ext.slice(1));i.src=src}
+for(const d of ART.keys())find(slug(d),src=>{custom.set(d,src);document.querySelectorAll('[data-art]').forEach(e=>e.dataset.art==d&&setArt(e,d))});
+find('background',src=>document.body.style.background=`url(${src}) center/cover fixed`);
+let type='letter',design='💌',media=[];
+const kinds={letter:['Write a letter','💌','📜','🎀','🕊️'],star:['Send a star',...[...ART.keys()].slice(8)],flower:['Send a flower',...[...ART.keys()].slice(0,8)]};
+let saved=[];try{saved=JSON.parse(localStorage.getItem('wishes'))||[]}catch(e){}
+
+for(const c in cities){$('a').add(new Option(c));$('b').add(new Option(c))}
+$('b').value='London';
+for(let i=0;i<45;i++){const s=el('i',{textContent:i%3?'✦':'★'},$('sky'));s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*65}%;animation-delay:${Math.random()*2}s`}
+['💖','✨','🌸','🦋','🎀','🌙','⭐','🤍'].forEach(s=>el('button',{textContent:s,onclick:()=>$('msg').value+=s},$('stickers')));
+[['home','Home'],['letter','Letter'],['star','Star'],['flower','Flower'],['globe','Wish Globe'],['mine','My gifts']].forEach(([k,t])=>el('button',{textContent:t,onclick:()=>go(k)},$('nav')).dataset.go=k);
+document.querySelectorAll('main [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+function go(k){
+ const id=kinds[k]?'make':k=='globe'?'globe-s':k;
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('show',s.id==id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==k));
+ if(kinds[k]){type=k;$('mTitle').textContent=kinds[k][0];$('designs').replaceChildren();$('share').replaceChildren();
+  kinds[k].slice(1).forEach((d,i)=>{const b=el('button',{title:d,className:'pick'+(i?'':' on'),onclick:()=>{design=d;[...$('designs').children].forEach(x=>x.classList.toggle('on',x==b))}},$('designs'));setArt(el('span',{},b),d);if(ART.has(d))el('small',{textContent:d},b);if(!i)design=d})}
+ if(k=='globe')globe();
+ if(k=='mine')list();
+ if(id!='gift')$('gift').replaceChildren();
+ scrollTo(0,0);
+}
+const ytId=u=>(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1]||'';
+const read=()=>({type,design,color:$('color').value,to:$('to').value.trim(),from:$('priv').value=='anon'?'':$('from').value.trim(),msg:$('msg').value.trim(),font:$('font').value,a:$('a').value,b:$('b').value,yt:ytId($('yt').value),pos:$('pos').value,priv:$('priv').value,when:$('when').value?new Date($('when').value).getTime():0,date:new Date().toLocaleDateString()});
+
+$('files').onchange=e=>{[...e.target.files].forEach(f=>{
+ if(f.size>8e6)return $('err').textContent=f.name+' is over 8 MB. Choose a smaller file.';
+ const r=new FileReader();r.onload=()=>{media.push({t:f.type.split('/')[0],src:r.result});thumbs()};r.readAsDataURL(f)});e.target.value=''};
+const mediaEl=(m,p)=>el(m.t=='image'?'img':m.t=='video'?'video':'audio',{src:m.src,controls:true,alt:'Shared photo'},p);
+function thumbs(){$('thumbs').replaceChildren();media.forEach((m,i)=>{mediaEl(m,$('thumbs'));el('button',{textContent:'Remove',onclick:()=>{media.splice(i,1);thumbs()}},$('thumbs'))})}
+
+function show(g,files,back){
+ go('gift');const box=$('gift');
+ if(g.when>Date.now()){el('div',{className:'card',textContent:'This surprise opens on '+new Date(g.when).toLocaleString()+'. Come back then ✨'},box);return}
+ const c=el('div',{className:'card'},box);c.style.textAlign='center';
+ el('h2',{textContent:'A surprise for '+(g.to||'you')},c);
+ const art=el('div',{className:'art',textContent:g.type=='letter'?'💌':'🎁'},c);art.style.setProperty('--glow',g.color);
+ const open=el('button',{className:'go',textContent:'Open your surprise ✨'},c);
+ open.onclick=()=>{open.remove();setArt(art,g.design);art.className='art open';
+  for(let i=0;i<30;i++){const s=el('i',{textContent:['✨','⭐','💖','🌸'][i%4]},$('sky'));s.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*90}%;animation-delay:${Math.random()}s`;setTimeout(()=>s.remove(),5000)}
+  const body=el('div',{},c),pics=()=>files.forEach(m=>mediaEl(m,body));
+  if(g.pos=='above')pics();
+  const p=el('div',{className:'letter',textContent:g.msg+(g.from?'\n\nWith love, '+g.from:'\n\nFrom a secret wisher')},body);p.style.background=g.color;p.style.fontFamily=g.font+',cursive';
+  if(g.pos!='above')pics();
+  if(/^[\w-]{11}$/.test(g.yt)){el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+g.yt,allow:'encrypted-media; fullscreen',title:'Your song'},body);el('a',{textContent:'Play on YouTube',href:'https://youtu.be/'+g.yt,target:'_blank'},body)}};
+ if(back)el('button',{textContent:'Back to editing',onclick:()=>{go(back);design=g.design}},box);
+}
+$('preview').onclick=()=>show(read(),media,type);
+$('send').onclick=()=>{
+ const g=read();if(!g.to||!g.msg)return $('err').textContent='Add their nickname and a message first.';
+ $('err').textContent='';
+ const link=location.href.split('#')[0]+'#g='+encodeURIComponent(JSON.stringify(g));
+ saved.push(g);try{localStorage.setItem('wishes',JSON.stringify(saved))}catch(e){}
+ const s=$('share');s.replaceChildren();
+ const file=()=>new File(['<!doctype html><html lang="en">'+SRC.replace('/*G*/null',()=>JSON.stringify({g,media}).replace(/</g,'\\u003c')+'||null').replace(/^<html[^>]*>/,'')+'</html>'],'surprise-for-you.html',{type:'text/html'});
+ el('p',{textContent:'Your surprise is ready. The gift file carries your photos, video and audio.'},s);
+ const r=el('div',{className:'row'},s);
+ el('a',{className:'btn go',textContent:'Download gift file',download:'surprise-for-you.html',href:URL.createObjectURL(file())},r);
+ if(navigator.canShare&&navigator.canShare({files:[file()]}))el('button',{textContent:'Share the file',onclick:()=>navigator.share({files:[file()]}).catch(()=>{})},r);
+ if(location.protocol.startsWith('http')){
+  const t=encodeURIComponent('A surprise for you ✨ '+link);
+  [['WhatsApp','https://wa.me/?text='+t],['Telegram','https://t.me/share/url?url='+encodeURIComponent(link)],['Email','mailto:?subject=A%20surprise&body='+t]].forEach(([n,h])=>el('a',{className:'btn',textContent:n,href:h,target:'_blank'},r));
+  el('button',{textContent:'Copy link',onclick:e=>navigator.clipboard.writeText(link).then(()=>e.target.textContent='Copied')},r);
+  if(media.length)el('p',{textContent:'Links leave out photos, video and audio. Send the gift file to include them.'},s);
+ }else el('p',{textContent:'Share links start working once this page is hosted online.'},s);
+};
+function list(){const l=$('list');l.replaceChildren();
+ if(!saved.length)el('div',{className:'card',textContent:'No gifts yet. Write your first letter.'},l);
+ saved.forEach(g=>{const c=el('div',{className:'card'},l);el('p',{textContent:`${g.design} To ${g.to}, ${g.a} to ${g.b}, ${g.date}`},c);el('button',{textContent:'View',onclick:()=>show({...g,when:0},[])},c)})}
+
+let G;
+function globe(){
+ if(!window.THREE){$('info').textContent='The globe needs an internet connection to load.';return}
+ if(!G){
+  const box=$('globe'),w=box.clientWidth,h=box.clientHeight,R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  R.setSize(w,h);R.setPixelRatio(Math.min(devicePixelRatio,2));box.append(R.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,w/h,.1,100),world=new THREE.Group();cam.position.z=3.4;scene.add(world);
+  scene.add(new THREE.HemisphereLight(0xfff2f2,0x9a5f68,.62));const sun=new THREE.DirectionalLight(0xfff4ee,.6);sun.position.set(-3,2.2,2);scene.add(sun);
+  /* rough outlines, used only if the detailed map cannot load */
+   const rough=['-168,66 -125,72 -80,73 -55,52 -81,25 -97,26 -87,15 -79,8 -105,22 -125,40 -135,58','-80,9 -60,10 -35,-7 -48,-26 -68,-55 -75,-35 -81,-5','-17,15 -10,35 10,37 33,31 51,12 40,-5 32,-28 19,-35 9,4 -8,5','-10,36 -5,48 8,58 25,71 70,73 140,73 180,66 160,60 135,44 122,30 108,10 100,2 95,18 80,8 72,20 57,25 43,13 35,32 27,37 12,45','113,-22 131,-11 142,-11 153,-28 146,-39 131,-32 115,-34','-55,60 -22,70 -20,82 -60,82'].map(s=>[s.split(' ').map(p=>p.split(',').map(Number))]);
+   const cv=()=>el('canvas',{width:2048,height:1024}),maps=[cv(),cv(),cv()].map(c=>new THREE.CanvasTexture(c));
+   const paint=polys=>[['#dca3aa','#e6b4d0','#8f4f63',9,6],['#000','#fff','#fff',7,0],['#000','#fff','#fff',16,0]].forEach(([sea,land,sh,blur,off],i)=>{
+    const x=maps[i].image.getContext('2d');x.shadowColor='#0000';x.fillStyle=sea;x.fillRect(0,0,2048,1024);
+    x.beginPath();polys.forEach(poly=>poly.forEach(r=>{r.forEach(([o,a],j)=>x[j?'lineTo':'moveTo']((o+180)*2048/360,(90-a)*1024/180));x.closePath()}));
+    x.fillStyle=land;x.shadowColor=sh;x.shadowBlur=blur;x.shadowOffsetX=x.shadowOffsetY=off;x.fill('evenodd');
+    if(!i){x.shadowColor='#0000';x.strokeStyle='#f6d3e3';x.lineWidth=2;x.stroke()}
+    maps[i].needsUpdate=true});
+   paint(rough);
+   fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json').then(r=>r.json()).then(w=>{
+    const geo=topojson.feature(w,w.objects.land);
+    paint((geo.features||[geo]).flatMap(f=>f.geometry.type=='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates))
+   }).catch(()=>$('info').textContent='Showing a simple map because the detailed coastlines did not load.');
+   world.add(new THREE.Mesh(new THREE.SphereGeometry(1,360,240),new THREE.MeshPhongMaterial({map:maps[0],displacementMap:maps[1],displacementScale:.045,bumpMap:maps[2],bumpScale:.05,shininess:28,specular:0x5a3a44})));
+  const pos=(c,r)=>{const[la,lo]=cities[c].map(v=>v*Math.PI/180);return new THREE.Vector3(r*Math.cos(la)*Math.cos(lo),r*Math.sin(la),-r*Math.cos(la)*Math.sin(lo))};
+  new ResizeObserver(()=>{const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()}).observe(box);
+  G={R,scene,cam,world,pos,pins:new THREE.Group(),marks:[],vy:.002,vx:0};world.add(G.pins);world.rotation.set(.22,-1.22,0);
+  let last,moved=0;const d=R.domElement;
+  d.onpointerdown=e=>{last=e;moved=0;d.setPointerCapture(e.pointerId)};
+  d.onpointermove=e=>{if(!last)return;G.vy=(e.clientX-last.clientX)*.005;G.vx=(e.clientY-last.clientY)*.005;moved+=Math.abs(G.vy)+Math.abs(G.vx);world.rotation.y+=G.vy;world.rotation.x+=G.vx;last=e};
+  d.onpointercancel=()=>last=null;
+  d.onpointerup=e=>{last=null;if(moved>.05)return;const b=d.getBoundingClientRect(),ray=new THREE.Raycaster();
+   ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},cam);
+   const hit=ray.intersectObjects(world.children,true)[0],g=hit&&hit.object.userData.g;
+   if(g)$('info').textContent=`${g.design} A ${g.type} from ${g.a}${g.from?' by '+g.from:''} to ${g.b}, ${g.date}`};
+  $('zin').onclick=()=>cam.position.z=Math.max(2.3,cam.position.z-.35);
+  $('zout').onclick=()=>cam.position.z=Math.min(5,cam.position.z+.35);
+  (function tick(t){requestAnimationFrame(tick);if(!last){world.rotation.y+=G.vy;world.rotation.x+=G.vx;G.vy=G.vy*.95+.0001;G.vx*=.92}
+   world.rotation.x=Math.max(-1.3,Math.min(1.3,world.rotation.x));
+   G.marks.forEach((m,i)=>m.scale.setScalar(.13+.03*Math.sin(t/250+i)));$('globe-s').classList.contains('show')&&R.render(scene,cam)})(0);
+ }
+ G.pins.clear();G.marks=[];
+ saved.filter(g=>g.priv!='private'&&cities[g.a]&&cities[g.b]).forEach(g=>{
+  const c=el('canvas',{width:64,height:64}),x=c.getContext('2d');x.font='44px serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#ffe066';x.shadowBlur=14;if(!ART.has(g.design)&&!custom.has(g.design))x.fillText(g.design,32,34);else{const im=new Image();im.onload=()=>{x.drawImage(im,4,4,56,56);m.material.map.needsUpdate=true};im.src=custom.get(g.design)||'data:image/svg+xml,'+encodeURIComponent(svg(g.design))}
+  const m=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));m.position.copy(G.pos(g.a,1.13));m.userData.g=g;G.pins.add(m);G.marks.push(m);
+  if(g.a==g.b)return;
+  const A=G.pos(g.a,1),B=G.pos(g.b,1),pts=[];for(let i=0;i<=40;i++){const k=i/40;pts.push(A.clone().lerp(B,k).normalize().multiplyScalar(1.09+.25*Math.sin(Math.PI*k)))}
+  const curve=new THREE.CatmullRomCurve3(pts),mat=new THREE.MeshBasicMaterial({color:0xffd36b});
+  G.pins.add(new THREE.Mesh(new THREE.TubeGeometry(curve,60,.006,6),mat));
+  const tip=new THREE.Mesh(new THREE.ConeGeometry(.025,.07,10),mat);tip.position.copy(pts[40]);tip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),curve.getTangent(1));G.pins.add(tip);
+ });
+}
+function start(){
+ if(EMBED)return show(EMBED.g,EMBED.media);
+ if(location.hash.startsWith('#g='))try{return show(JSON.parse(decodeURIComponent(location.hash.slice(3))),[])}catch(e){}
+ go('home');
+}
+onhashchange=start;start();
+</script></body></html>
